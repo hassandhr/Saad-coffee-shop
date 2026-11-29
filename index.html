@@ -33,7 +33,7 @@ header{display:flex;align-items:center;gap:0.75rem;padding:0.625rem 1rem;backgro
 header h1{font-size:1.125rem;margin:0;flex:1;min-width:7.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .home{padding:1.5rem 0}.home h2{margin:0 0 1rem;font-size:1.375rem;text-align:center}
 .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-.hbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;min-height:12rem;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:1.25rem;padding:1.25rem;text-align:center}
+.hbtn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;min-height:12rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:1.25rem;padding:1.25rem;text-align:center}
 .hbtn:active{background:var(--accent2)}.hbtn .ico{font-size:3rem;line-height:1}.hbtn b{font-size:1.5rem}.hbtn small{color:var(--mute);font-size:0.9375rem}
 .hbtn .cnt{position:absolute;top:0.75rem;right:0.75rem;background:var(--accent);color:var(--on-accent);border-radius:62.4375rem;min-width:1.75rem;padding:0.125rem 0.5rem;font-weight:700;font-size:1rem}
 .tabbar{display:flex;align-items:center;gap:0.5rem;padding:0.5rem 1rem;background:var(--accent2);color:var(--accent);font-weight:700;border-bottom:1px solid var(--line);flex-shrink:0}
@@ -41,6 +41,29 @@ header h1{font-size:1.125rem;margin:0;flex:1;min-width:7.5rem;white-space:nowrap
 .ccard{display:flex;align-items:center;gap:0.75rem;padding:0.875rem;border:1px solid var(--line);border-radius:0.875rem;background:var(--card);margin-bottom:0.625rem}
 .ccard .n{flex:1;min-width:0}.ccard .n b{font-size:1.125rem}.ccard .n small{display:block;color:var(--mute)}.ccard .amt{text-align:right;font-weight:700}.ccard .amt small{display:block;color:var(--accent);font-weight:600}
 .phrow{display:flex;align-items:center;gap:0.625rem;flex-wrap:wrap}.phimg{width:4.5rem;height:4.5rem;border-radius:0.625rem;object-fit:cover;background:var(--accent2);border:1px solid var(--line)}.chkrow{display:flex;align-items:center;gap:0.625rem;font-weight:600}.chkrow input{width:1.5rem;height:1.5rem;flex:none}.tagm{font-size:0.75rem;color:var(--mute);font-weight:400}
+#userBtn{width:auto;padding:0 0.75rem;font-size:0.8125rem;white-space:nowrap}
+.lock{position:fixed;inset:0;z-index:9;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}
+.lock[hidden]{display:none}
+.lockbox{width:100%;max-width:22rem;text-align:center}
+.lockbox h2{margin:0 0 0.25rem;font-size:1.5rem}.lockbox p{margin:0 0 1rem;color:var(--mute)}
+.ulist{display:flex;flex-direction:column;gap:0.625rem;margin-bottom:1rem}
+.ulist button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0.875rem;padding:1rem;font-size:1.125rem;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.ulist button small{color:var(--mute);font-weight:500;font-size:0.8125rem}
+.dots{display:flex;justify-content:center;gap:0.875rem;margin:0.25rem 0 1.25rem;height:1.5rem}
+.dots i{width:1.125rem;height:1.125rem;border-radius:50%;border:2px solid var(--accent);display:block}.dots i.on{background:var(--accent)}
+.dots.bad{animation:shk .35s}@keyframes shk{20%{transform:translateX(-0.5rem)}60%{transform:translateX(0.5rem)}}
+.lpad{display:grid;grid-template-columns:repeat(3,1fr);gap:0.625rem;margin-bottom:1rem}
+.lpad button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:0.875rem;padding:1rem 0;font-size:1.5rem;font-weight:700}
+.lpad button:active{background:var(--accent2)}.lpad .sp{visibility:hidden}
+.linkbtn{background:none;border:0;color:var(--accent);font-weight:600;padding:0.5rem;font-size:0.9375rem}
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.875rem}.dnav h3{margin:0;font-size:1.25rem}
+.stat .dsub{color:var(--mute);font-size:0.8125rem;margin-top:0.125rem;font-weight:500;line-height:1.3}.stat .dsub.up{color:var(--ok)}.stat .dsub.dn{color:var(--bad)}.stat div.neg{color:var(--bad)}
+.bars{display:flex;align-items:flex-end;gap:0.125rem;height:9rem;padding-top:0.5rem}
+.bars div{flex:1;background:var(--accent);border-radius:0.1875rem 0.1875rem 0 0;min-height:1px}
+.blbl{display:flex;gap:0.125rem;font-size:0.6875rem;color:var(--mute);margin-top:0.25rem}.blbl span{flex:1;text-align:center;overflow:visible;white-space:nowrap}
+.hbar{display:grid;grid-template-columns:minmax(0,7rem) 1fr auto;gap:0.625rem;align-items:center;margin-bottom:0.5rem}
+.hbar .tr{background:var(--accent2);border-radius:62.4375rem;height:0.75rem;overflow:hidden}.hbar .tr i{display:block;height:100%;background:var(--accent);border-radius:62.4375rem}
+.hbar .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
 .nav{display:flex;gap:0.25rem}
 .nav button{border:0;background:transparent;padding:0.625rem 1rem;border-radius:0.625rem;font-weight:600;color:var(--mute);font-size:1rem}
 .nav button.on{background:var(--accent);color:var(--on-accent)}
@@ -100,9 +123,9 @@ td.r,th.r{text-align:right}
 tfoot td{font-weight:800;border-bottom:0}
 .itemrow{display:flex;align-items:center;gap:0.625rem;padding:0.625rem 0;border-bottom:1px solid var(--line)}
 .itemrow .n{flex:1;min-width:0}
-.mv{display:flex;gap:0.25rem}.mv button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:0.5rem;width:2.25rem;height:2.25rem;font-size:0.9375rem;padding:0}.mv button:disabled{opacity:.3}
+.mv{display:flex;gap:0.25rem}.mv button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0.5rem;width:2.25rem;height:2.25rem;font-size:0.9375rem;padding:0}.mv button:disabled{opacity:.3}
 .chip i.mvc{color:var(--accent);margin:0 0 0 0.25rem;padding:0.25rem 0.375rem}
-.sugs{display:flex;flex-wrap:wrap;gap:0.375rem;margin-top:0.5rem;max-height:6.5rem;overflow:auto}.sugs button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:62.4375rem;padding:0.4375rem 0.875rem;font-size:0.875rem;font-weight:600}.sugs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.rsearch{width:100%;margin-bottom:0.375rem}.rline select[size]{height:auto}
+.sugs{display:flex;flex-wrap:wrap;gap:0.375rem;margin-top:0.5rem;max-height:6.5rem;overflow:auto}.sugs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:62.4375rem;padding:0.4375rem 0.875rem;font-size:0.875rem;font-weight:600}.sugs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.rsearch{width:100%;margin-bottom:0.375rem}.rline select[size]{height:auto}
 .chip{display:inline-block;background:var(--accent2);color:var(--accent);border-radius:62.4375rem;padding:0.375rem 0.75rem;margin:0 0.375rem 0.375rem 0;font-size:0.875rem;font-weight:600}
 .chip i{font-style:normal;margin-left:0.5rem;color:var(--bad);cursor:pointer;padding:0.25rem}
 .modal-bg{position:fixed;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:1rem;z-index:10}
@@ -180,7 +203,7 @@ button.sync{border:0;background:transparent;padding:0;font:inherit;font-size:.75
 <div class="app">
  <header>
   <h1 id="storeTitle">Kiosk POS</h1>
-  <button id="sync" class="sync" type="button"></button><button class="sizebtn" id="sizeBtn" type="button" aria-label="Change text size">Aa</button>
+  <button id="sync" class="sync" type="button"></button><button class="sizebtn" id="sizeBtn" type="button" aria-label="Change text size">Aa</button><button class="sizebtn" id="userBtn" type="button" hidden></button>
   <div class="nav">
    <button data-v="home" class="on">Home</button>
    <button data-v="sale">Fast order</button>
@@ -188,6 +211,7 @@ button.sync{border:0;background:transparent;padding:0;font:inherit;font-size:.75
    <button data-v="stock">Stock</button>
    <button data-v="purchases">Purchases</button>
    <button data-v="report"><span class="long">Daily </span>Report</button>
+   <button data-v="dashboard">Dashboard</button>
    <button data-v="items">Items</button>
   </div>
  </header>
@@ -217,24 +241,26 @@ button.sync{border:0;background:transparent;padding:0;font:inherit;font-size:.75
   <section class="view" id="v-stock"><div class="scroll" id="stockView"></div></section>
   <section class="view" id="v-purchases"><div class="scroll" id="purchasesView"></div></section>
   <section class="view" id="v-report"><div class="scroll" id="report"></div></section>
+  <section class="view" id="v-dashboard"><div class="scroll" id="dashView"></div></section>
   <section class="view" id="v-items"><div class="scroll" id="itemsView"></div></section>
  </main>
 </div>
 
+<div class="lock" id="lock" hidden></div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
 
 var KEY='kioskpos_v1';
-var APP_VER=15,UI_KEY='kioskpos_ui',SIZES=[{n:'Normal',s:1},{n:'Large',s:1.2},{n:'Extra large',s:1.4},{n:'Huge',s:1.6}],sizeIdx=0;
+var APP_VER=16,UI_KEY='kioskpos_ui',SIZES=[{n:'Normal',s:1},{n:'Large',s:1.2},{n:'Extra large',s:1.4},{n:'Huge',s:1.6}],sizeIdx=0;
 function applySize(){document.documentElement.style.fontSize=(16*SIZES[sizeIdx].s)+'px'}
 var lastItemCat='';
 function saveUi(){try{localStorage.setItem(UI_KEY,JSON.stringify({size:sizeIdx,cat:lastItemCat}))}catch(e){}}
 function loadUi(){try{var u=JSON.parse(localStorage.getItem(UI_KEY)||'{}');if(u.size>=0&&u.size<SIZES.length)sizeIdx=u.size;if(typeof u.cat==='string')lastItemCat=u.cat}catch(e){}}
 function setSize(i){sizeIdx=i;applySize();saveUi()}
 loadUi();applySize();
-var S={store:'My Kiosk',rate:89500,cats:['Drinks','Cigarettes','Purchases'],items:[],sales:[],counter:0,purchases:[],pcounter:0,days:[],units:['pcs','kg','g','L','ml'],tabs:[]};
+var S={store:'My Kiosk',rate:89500,cats:['Drinks','Cigarettes','Purchases'],items:[],sales:[],counter:0,purchases:[],pcounter:0,days:[],units:['pcs','kg','g','L','ml'],tabs:[],users:[],recov:''};
 var cart={},cartOrder=[]; var curCat=null; var reportSel='open'; var curView='home';
 var activeTab=null,fastStash=null;
 var storageOK=true;
@@ -246,7 +272,7 @@ function backupDue(){return (S.items.length>0)&&(!S.lastBackup||Date.now()-S.las
 function setSync(st){
  var e=document.getElementById('sync');if(!e)return;
  if(st==='error'){e.textContent='Could not save on this device';e.className='sync bad';return}
- if(backupDue()){e.textContent='Back up your data';e.className='sync bad'}
+ if(backupDue()&&role()==='manager'){e.textContent='Back up your data';e.className='sync bad'}
  else{e.textContent='Works offline · v'+APP_VER;e.className='sync'}
 }
 function save(){
@@ -261,7 +287,7 @@ function initDb(){
 }
 function migrate(){
  if(!S.purchases)S.purchases=[]; if(!S.pcounter)S.pcounter=0;
- if(!S.tabs)S.tabs=[];
+ if(!S.tabs)S.tabs=[];if(!S.users)S.users=[];if(S.recov===undefined)S.recov='';
  if(!S.days)S.days=[]; if(!S.units||!S.units.length)S.units=['pcs','kg','g','L','ml'];
  var extra=[];
  S.items.forEach(function(i){
@@ -326,6 +352,180 @@ function itemSub(i){
  return parts.length?'<div style="color:var(--mute);font-size:0.75rem">'+parts.join(' · ')+'</div>':'';
 }
 
+/* USERS, LOCK SCREEN, ROLES */
+var curUser=null,lockSel=null,pinBuf='',lockFails=0,lockUntil=0,idleT=null,IDLE_MS=10*60*1000;
+function role(){return S.users.length?(curUser?curUser.role:'none'):'manager'}
+function can(v){var r=role();if(r==='manager')return true;if(r==='employee')return v==='home'||v==='sale'||v==='clients';return v==='home'}
+function findUser(id){for(var k=0;k<S.users.length;k++)if(S.users[k].id===id)return S.users[k];return null}
+function pinHash(pin,salt){var t=salt+':'+pin+':kpos',a=2166136261,b=5381,r,i;for(r=0;r<1500;r++){for(i=0;i<t.length;i++){a^=t.charCodeAt(i);a=Math.imul(a,16777619)>>>0;b=((b<<5)+b+t.charCodeAt(i)+a)>>>0}t=a.toString(16)+b.toString(16)+salt}return a.toString(16)+'-'+b.toString(16)}
+function setPin(u,pin){u.salt=uid().slice(-6);u.ph=pinHash(pin,u.salt)}
+function newCode(){var c='';for(var k=0;k<8;k++)c+=Math.floor(Math.random()*10);S.recov=pinHash(c,'recov');save();return c}
+function applyRole(){
+ document.querySelectorAll('.nav button').forEach(function(b){b.hidden=!can(b.dataset.v)});
+ var ub=$('userBtn');if(S.users.length&&curUser){ub.hidden=false;ub.textContent='👤 '+curUser.name+' · Lock'}else ub.hidden=true;
+ setSync();
+}
+function lockNow(){if(!S.users.length)return;curUser=null;lockSel=null;pinBuf='';closeModal();applyRole();showLock()}
+function afterRestoreLock(){curUser=null;applyRole();if(S.users.length)showLock();else $('lock').hidden=true}
+function bumpIdle(){clearTimeout(idleT);if(curUser&&S.users.length)idleT=setTimeout(lockNow,IDLE_MS)}
+['click','touchstart','keydown'].forEach(function(ev){document.addEventListener(ev,bumpIdle,true)});
+$('userBtn').onclick=lockNow;
+function showLock(){$('lock').hidden=false;renderLock()}
+function renderLock(){
+ var L=$('lock'),h='<div class="lockbox"><h2>'+esc(S.store||'Kiosk POS')+'</h2>';
+ var u=lockSel?findUser(lockSel):null;
+ if(!u){
+  h+='<p>Who is using the app?</p><div class="ulist">'+S.users.map(function(x){return '<button type="button" data-u="'+x.id+'">'+esc(x.name)+'<small>'+(x.role==='manager'?'Manager':'Employee')+'</small></button>'}).join('')+'</div><button class="linkbtn" id="lkForgot" type="button">Forgot PIN?</button></div>';
+  L.innerHTML=h;
+  L.querySelectorAll('[data-u]').forEach(function(b){b.onclick=function(){lockSel=b.dataset.u;pinBuf='';renderLock()}});
+  $('lkForgot').onclick=forgotDialog;
+ }else{
+  var d='';for(var k=0;k<4;k++)d+='<i'+(k<pinBuf.length?' class="on"':'')+'></i>';
+  h+='<p>Hello '+esc(u.name)+'. Enter your PIN.</p><div class="dots" id="lkDots">'+d+'</div><div class="lpad">'+[1,2,3,4,5,6,7,8,9].map(function(n){return '<button type="button" data-n="'+n+'">'+n+'</button>'}).join('')+'<button type="button" class="sp" tabindex="-1"></button><button type="button" data-n="0">0</button><button type="button" data-n="x" aria-label="Delete">⌫</button></div><button class="linkbtn" id="lkBack" type="button">← Back</button></div>';
+  L.innerHTML=h;
+  L.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){lockKey(b.dataset.n)}});
+  $('lkBack').onclick=function(){lockSel=null;pinBuf='';renderLock()};
+ }
+}
+function lockKey(n){
+ var u=findUser(lockSel);if(!u)return;
+ if(Date.now()<lockUntil){toast('Too many wrong tries. Wait a moment.');return}
+ if(n==='x'){pinBuf=pinBuf.slice(0,-1)}else if(pinBuf.length<4){pinBuf+=n}
+ renderLock();
+ if(pinBuf.length===4){
+  if(pinHash(pinBuf,u.salt)===u.ph){
+   lockFails=0;curUser=u;lockSel=null;pinBuf='';$('lock').hidden=true;applyRole();
+   showView(can(curView)?curView:'home');bumpIdle();
+  }else{
+   lockFails++;pinBuf='';if(lockFails>=5){lockUntil=Date.now()+30000;lockFails=0;toast('Too many wrong tries. Wait 30 seconds.')}else toast('Wrong PIN');
+   renderLock();var dd=$('lkDots');if(dd){dd.classList.add('bad')}
+  }
+ }
+}
+document.addEventListener('keydown',function(e){
+ if($('lock').hidden||!lockSel||$('modalBg').classList.contains('on'))return;
+ if(e.key>='0'&&e.key<='9')lockKey(e.key);else if(e.key==='Backspace')lockKey('x');
+});
+function forgotDialog(){
+ var mg=S.users.filter(function(x){return x.role==='manager'});
+ openModal('<h3>Forgot PIN</h3><div class="note" style="margin:0 0 0.75rem">Type the 8-digit recovery code you were given when users were set up. Then choose a manager and set a new PIN.</div>'+
+  '<div class="f"><label for="fCode">Recovery code</label><input id="fCode" inputmode="numeric" autocomplete="off" maxlength="8"></div>'+
+  '<div class="f"><label for="fWho">Manager</label><select id="fWho">'+mg.map(function(x){return '<option value="'+x.id+'">'+esc(x.name)+'</option>'}).join('')+'</select></div>'+
+  '<div class="f"><label for="fPin">New PIN (4 digits)</label><input id="fPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password"></div>'+
+  '<div class="row"><button class="btn" id="fOk" style="flex:1">Reset PIN</button><button class="btn sec" id="fNo">Cancel</button></div>');
+ $('fNo').onclick=closeModal;
+ $('fOk').onclick=function(){
+  var c=$('fCode').value.trim(),p=$('fPin').value.trim(),u=findUser($('fWho').value);
+  if(!S.recov||pinHash(c,'recov')!==S.recov){toast('That recovery code is not correct');return}
+  if(!/^\d{4}$/.test(p)){toast('The PIN must be 4 digits');return}
+  setPin(u,p);save();closeModal();toast('PIN changed. Sign in now.');lockSel=u.id;pinBuf='';renderLock();
+ };
+}
+function showRecovery(code,done){
+ openModal('<h3>Your recovery code</h3><div style="font-size:2.25rem;font-weight:800;letter-spacing:0.2em;text-align:center;margin:0.5rem 0 0.75rem;font-variant-numeric:tabular-nums">'+code+'</div><div class="note" style="margin:0 0 1rem"><b>Write this down now and keep it somewhere safe</b> (for example in Notes or on paper). If a manager forgets the PIN, this is the only way to reset it. The app will not show it again.</div><button class="btn" id="rcOk" style="width:100%">I saved it</button>');
+ $('rcOk').onclick=function(){closeModal();if(done)done()};
+}
+function usersCard(){
+ var h='<div class="card"><h3>Users &amp; access</h3>';
+ if(!S.users.length){return h+'<div class="note" style="margin:0 0 0.625rem">Right now anyone who opens the app sees everything. Add users so staff only see Fast order and Clients.</div><button class="btn" id="uStart">Set up users</button></div>'}
+ h+='<div class="note" style="margin:0 0 0.5rem">Managers see everything. Employees only see Fast order and Clients: no reports, stock, purchases, dashboard, items or backups.</div>';
+ S.users.forEach(function(u){h+='<div class="itemrow"><div class="n">'+esc(u.name)+' <span class="tagm">'+(u.role==='manager'?'Manager':'Employee')+'</span></div><button class="btn sec sm" data-ue="'+u.id+'">Edit</button></div>'});
+ return h+'<div class="row" style="margin-top:0.75rem"><button class="btn" id="uAdd">+ Add user</button><button class="btn sec" id="uRec">New recovery code</button><button class="btn sec" id="uOff">Turn off users</button></div></div>';
+}
+function wireUsers(){
+ if($('uStart'))$('uStart').onclick=function(){userDialog(null)};
+ if($('uAdd'))$('uAdd').onclick=function(){userDialog(null)};
+ $('itemsView').querySelectorAll('[data-ue]').forEach(function(b){b.onclick=function(){userDialog(b.dataset.ue)}});
+ if($('uRec'))$('uRec').onclick=function(){ask('Make a new recovery code? The old one stops working.','New code',function(){showRecovery(newCode())},function(){})};
+ if($('uOff'))$('uOff').onclick=function(){ask('Turn off users? Everyone who opens the app will see everything again, and all users and PINs are removed.','Turn off',function(){S.users=[];S.recov='';curUser=null;save();closeModal();applyRole();renderItems()},function(){})};
+}
+function userDialog(id){
+ var u=id?findUser(id):null,first=!S.users.length;
+ openModal('<h3>'+(first?'Create the manager account':(u?'Edit user':'New user'))+'</h3>'+
+  (first?'<div class="note" style="margin:0 0 0.75rem">This is you, the owner. You will use this PIN to open the app. After that you can add employees.</div>':'')+
+  '<div class="f"><label for="uName">Name</label><input id="uName" value="'+esc(u?u.name:'')+'" autocomplete="off" placeholder="e.g. Hassan"></div>'+
+  (first?'':'<div class="f"><label for="uRole">Role</label><select id="uRole"><option value="employee"'+(u&&u.role==='employee'?' selected':'')+'>Employee (Fast order and Clients only)</option><option value="manager"'+(u&&u.role==='manager'?' selected':'')+'>Manager (everything)</option></select></div>')+
+  '<div class="f"><label for="uPin">'+(u?'New PIN (leave empty to keep the old one)':'PIN (4 digits)')+'</label><input id="uPin" type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" placeholder="••••"></div>'+
+  '<div class="row"><button class="btn" id="uSave" style="flex:1">Save</button>'+(u?'<button class="btn bad" id="uDel">Delete</button>':'')+'<button class="btn sec" id="uCancel">Cancel</button></div>');
+ $('uCancel').onclick=closeModal;
+ $('uSave').onclick=function(){
+  var n=$('uName').value.trim(),pin=$('uPin').value.trim(),r=first?'manager':$('uRole').value;
+  if(!n){toast('Enter a name');return}
+  if(S.users.some(function(x){return x.name.toLowerCase()===n.toLowerCase()&&(!u||x.id!==u.id)})){toast('Another user already has this name');return}
+  if(!u&&!/^\d{4}$/.test(pin)){toast('The PIN must be 4 digits');return}
+  if(u&&pin&&!/^\d{4}$/.test(pin)){toast('The PIN must be 4 digits');return}
+  if(u&&u.role==='manager'&&r!=='manager'&&S.users.filter(function(x){return x.role==='manager'}).length<2){toast('There must be at least one manager');return}
+  if(u){u.name=n;u.role=r;if(pin)setPin(u,pin);if(curUser&&curUser.id===u.id)curUser=u;save();closeModal();applyRole();renderItems();return}
+  var nu={id:uid(),name:n,role:r};setPin(nu,pin);S.users.push(nu);
+  if(first){var code=newCode();curUser=nu;save();closeModal();applyRole();showRecovery(code,function(){renderItems()})}
+  else{save();closeModal();renderItems()}
+ };
+ if($('uDel'))$('uDel').onclick=function(){
+  if(u.role==='manager'&&S.users.filter(function(x){return x.role==='manager'}).length<2){toast('There must be at least one manager');return}
+  if(curUser&&curUser.id===u.id){toast('You cannot delete the user you are signed in as');return}
+  ask('Delete user "'+u.name+'"? Past invoices keep their name.','Delete',function(){S.users=S.users.filter(function(x){return x.id!==u.id});save();closeModal();renderItems()},function(){userDialog(u.id)});
+ };
+}
+
+/* DASHBOARD (managers) */
+var dashM=null;
+function dashAgg(a,b){
+ var o={gross:0,disc:0,net:0,cogs:0,n:0,ll:0,days:{},cats:{},items:{},users:{},nocost:0,buys:0};
+ S.sales.forEach(function(s){
+  if(s.void||s.ts<a||s.ts>=b)return;
+  var sub=s.sub!==undefined?s.sub:s.total+((s.discount&&s.discount.amount)||0),f=sub>0?s.total/sub:1;
+  o.gross+=sub;o.net+=s.total;o.disc+=sub-s.total;o.n++;o.ll+=(s.totalLbp!==undefined?s.totalLbp:s.total*(s.rate||S.rate));
+  var d=new Date(s.ts).getDate();o.days[d]=(o.days[d]||0)+s.total;
+  if(s.user){var uu=o.users[s.user]||(o.users[s.user]={n:0,net:0});uu.n++;uu.net+=s.total}
+  s.items.forEach(function(l){
+   var c=l.cost;if(c===undefined){var it=findItem(l.itemId);c=it?itemCost(it):0}
+   var lr=l.price*l.qty*f,lc=c*l.qty;o.cogs+=lc;if(!(c>0)&&l.price>0)o.nocost++;
+   var cn=l.cat||'Other';o.cats[cn]=(o.cats[cn]||0)+lr;
+   var im=o.items[l.name]||(o.items[l.name]={qty:0,rev:0,cost:0});im.qty=r3(im.qty+l.qty);im.rev+=lr;im.cost+=lc;
+  });
+ });
+ S.purchases.forEach(function(p){if(p.ts>=a&&p.ts<b)o.buys+=p.total||0});
+ return o;
+}
+function renderDashboard(){
+ var now=new Date();if(!dashM)dashM={y:now.getFullYear(),m:now.getMonth()};
+ var st=new Date(dashM.y,dashM.m,1).getTime(),en=new Date(dashM.y,dashM.m+1,1).getTime(),pst=new Date(dashM.y,dashM.m-1,1).getTime();
+ var o=dashAgg(st,en),pv=dashAgg(pst,st);
+ var names=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ var days=new Date(dashM.y,dashM.m+1,0).getDate(),gp=o.net-o.cogs,mg=o.net>0?Math.round(gp/o.net*100):0;
+ var delta='';if(pv.net>0){var dp=Math.round((o.net-pv.net)/pv.net*100);delta='<div class="dsub '+(dp>=0?'up':'dn')+'">'+(dp>=0?'▲ ':'▼ ')+Math.abs(dp)+'% vs '+names[(dashM.m+11)%12]+'</div>'}
+ else delta='<div class="dsub">No sales last month to compare</div>';
+ var h='<div class="dnav"><button class="btn sec" id="dPrev" aria-label="Previous month">◀</button><h3>'+names[dashM.m]+' '+dashM.y+'</h3><div class="row"><button class="btn sec sm" id="dNow">This month</button><button class="btn sec" id="dNext" aria-label="Next month">▶</button></div></div>';
+ h+='<div class="stats">'+
+  '<div class="stat"><small>Net sales</small><div>'+money(o.net)+'</div>'+delta+'</div>'+
+  '<div class="stat"><small>Gross sales</small><div>'+money(o.gross)+'</div><div class="dsub">before discounts</div></div>'+
+  '<div class="stat"><small>Discounts given</small><div>'+money(o.disc)+'</div></div>'+
+  '<div class="stat"><small>Cost of goods</small><div>'+money(o.cogs)+'</div><div class="dsub">recipe cost of what was sold</div></div>'+
+  '<div class="stat"><small>Gross profit</small><div class="'+(gp<0?'neg':'')+'">'+money(gp)+'</div><div class="dsub">'+mg+'% of net sales</div></div>'+
+  '<div class="stat"><small>Stock purchased</small><div>'+money(o.buys)+'</div><div class="dsub">purchase invoices this month</div></div>'+
+  '<div class="stat"><small>Invoices</small><div>'+o.n+'</div><div class="dsub">average '+money(o.n?o.net/o.n:0)+'</div></div>'+
+  '<div class="stat"><small>Net sales in LL</small><div style="font-size:1.25rem">'+fmtLL(o.ll)+'</div><div class="dsub">as collected, rounded</div></div></div>';
+ h+='<div class="note" style="margin:0 0 0.875rem">Gross sales = before discounts. Net sales = after discounts. Gross profit = net sales minus cost of goods. Rent, salaries and other expenses are not counted.</div>';
+ if(o.nocost)h+='<div class="card" style="border-color:var(--bad)"><b style="color:var(--bad)">Profit may look too high.</b> '+o.nocost+' sold line'+(o.nocost===1?' has':'s have')+' no recipe cost (for example cigarettes). Give those items a recipe with a stock item and a purchase price to get true profit.</div>';
+ if(!o.n){h+='<div class="card" style="color:var(--mute)">No sales in this month.</div>';$('dashView').innerHTML=h;wireDash();return}
+ var mx=0,bars='',lbl='',bestD=0,d;
+ for(d=1;d<=days;d++){var v=o.days[d]||0;if(v>mx){mx=v;bestD=d}}
+ for(d=1;d<=days;d++){var v2=o.days[d]||0;bars+='<div title="'+d+' '+names[dashM.m]+': '+money(v2)+'" style="height:'+(mx?Math.round(v2/mx*100):0)+'%"></div>';lbl+='<span>'+((d===1||d%5===0)?d:'')+'</span>'}
+ h+='<div class="card"><h3>Net sales per day</h3><div class="bars">'+bars+'</div><div class="blbl">'+lbl+'</div><div class="note" style="margin:0.5rem 0 0">Best day: '+bestD+' '+names[dashM.m]+' with '+money(mx)+'. Average per selling day: '+money(o.net/Object.keys(o.days).length)+'.</div></div>';
+ var cl=Object.keys(o.cats).sort(function(a,b){return o.cats[b]-o.cats[a]}),ct=0;cl.forEach(function(k){ct+=o.cats[k]});
+ h+='<div class="card"><h3>Sales by category</h3>'+cl.map(function(k){var pc=ct?o.cats[k]/ct*100:0;return '<div class="hbar"><span>'+esc(k)+'</span><span class="tr"><i style="width:'+pc.toFixed(1)+'%"></i></span><span class="v">'+money(o.cats[k])+' <small style="color:var(--mute);font-weight:500">'+Math.round(pc)+'%</small></span></div>'}).join('')+'</div>';
+ var il=Object.keys(o.items).sort(function(a,b){return o.items[b].rev-o.items[a].rev}).slice(0,10);
+ h+='<div class="card"><h3>Top items</h3><div class="tbl"><table><thead><tr><th>Item</th><th class="r">Sold</th><th class="r">Sales</th><th class="r">Profit</th></tr></thead><tbody>'+il.map(function(k){var m=o.items[k];return '<tr><td>'+esc(k)+'</td><td class="r">'+fmtN(m.qty)+'</td><td class="r">'+money(m.rev)+'</td><td class="r">'+money(m.rev-m.cost)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ var ul=Object.keys(o.users);
+ if(ul.length)h+='<div class="card"><h3>By employee</h3><div class="tbl"><table><thead><tr><th>User</th><th class="r">Invoices</th><th class="r">Net sales</th></tr></thead><tbody>'+ul.map(function(k){return '<tr><td>'+esc(k)+'</td><td class="r">'+o.users[k].n+'</td><td class="r">'+money(o.users[k].net)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ $('dashView').innerHTML=h;wireDash();
+}
+function wireDash(){
+ $('dPrev').onclick=function(){dashM.m--;if(dashM.m<0){dashM.m=11;dashM.y--}renderDashboard()};
+ $('dNext').onclick=function(){dashM.m++;if(dashM.m>11){dashM.m=0;dashM.y++}renderDashboard()};
+ $('dNow').onclick=function(){dashM=null;renderDashboard()};
+}
+
 /* CLIENTS (open tabs) */
 function findTab(id){for(var k=0;k<S.tabs.length;k++)if(S.tabs[k].id===id)return S.tabs[k];return null}
 function tabSub(t){var x=0;for(var id in (t.cart||{})){var it=findItem(id);if(it)x+=it.price*t.cart[id]}return Math.round(x*100)/100}
@@ -373,6 +573,7 @@ function renderClients(){
  $('clientsView').querySelectorAll('[data-ren]').forEach(function(b){b.onclick=function(){nameDialog(b.dataset.ren)}});
  $('clientsView').querySelectorAll('[data-del]').forEach(function(b){b.onclick=function(){
   var t=findTab(b.dataset.del);if(!t)return;
+  if(role()!=='manager'&&tabCount(t)>0){toast('Only a manager can delete a table that has orders');return}
   ask('Delete the table of "'+t.name+'"'+(tabCount(t)?' with '+fmtN(tabCount(t))+' item(s) not paid':'')+'? This cannot be undone.','Delete',function(){S.tabs=S.tabs.filter(function(x){return x.id!==t.id});save();closeModal();renderClients()});
  }});
 }
@@ -404,13 +605,14 @@ function nameDialog(id){
 /* navigation */
 document.querySelectorAll('.nav button').forEach(function(b){b.onclick=function(){if(activeTab)leaveTab();showView(b.dataset.v)}});
 function showView(v){
+ if(!can(v)){toast('Only a manager can open this');return}
  curView=v;
  document.querySelectorAll('.nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===((activeTab&&v==='sale')?'clients':v))});
  document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
  refresh();
 }
 function refresh(){
- if(curView==='home')renderHome(); else if(curView==='clients')renderClients(); else if(curView==='report')renderReport(); else if(curView==='items')renderItems(); else if(curView==='stock')renderStock(); else if(curView==='purchases')renderPurchases(); else renderSale();
+ if(curView==='home')renderHome(); else if(curView==='clients')renderClients(); else if(curView==='dashboard')renderDashboard(); else if(curView==='report')renderReport(); else if(curView==='items')renderItems(); else if(curView==='stock')renderStock(); else if(curView==='purchases')renderPurchases(); else renderSale();
 }
 
 /* modal helpers */
@@ -552,7 +754,7 @@ $('checkout').onclick=function(){
  var cashL=parseFloat($('cash').value);
  var da=Math.min(discAmt(),total);
  S.counter++;
- var sale={id:uid(),no:S.counter,ts:Date.now(),items:lines,sub:Math.round(total*100)/100,total:Math.round((total-da)*100)/100,discount:(disc&&da>0)?{type:disc.type,value:disc.value,amount:da}:null,rate:S.rate,client:(activeTab&&findTab(activeTab))?findTab(activeTab).name:null,totalLbp:payLL(Math.round((total-da)*100)/100),cash:(!isNaN(cashL)&&cashL>0)?Math.round(cashL/(S.rate||1)*100)/100:null,cashLbp:(!isNaN(cashL)&&cashL>0)?Math.round(cashL):null,void:false};
+ var sale={id:uid(),no:S.counter,ts:Date.now(),items:lines,sub:Math.round(total*100)/100,total:Math.round((total-da)*100)/100,discount:(disc&&da>0)?{type:disc.type,value:disc.value,amount:da}:null,rate:S.rate,user:(curUser?curUser.name:null),client:(activeTab&&findTab(activeTab))?findTab(activeTab).name:null,totalLbp:payLL(Math.round((total-da)*100)/100),cash:(!isNaN(cashL)&&cashL>0)?Math.round(cashL/(S.rate||1)*100)/100:null,cashLbp:(!isNaN(cashL)&&cashL>0)?Math.round(cashL):null,void:false};
  var warn=[];
  lines.forEach(function(l){
   if(l.used){l.used.forEach(function(u){var g=findItem(u.id);if(g&&g.track){g.stock=Math.round((g.stock-u.qty)*1000)/1000;if(g.stock<=0&&warn.indexOf(g.name)<0)warn.push(g.name)}})}
@@ -570,7 +772,7 @@ $('checkout').onclick=function(){
 
 /* INVOICE */
 function receiptHTML(s){
- var h='<div class="receipt"><h2>'+esc(S.store||'Kiosk')+'</h2><div class="c">Invoice #'+pad(s.no,4)+(s.client?'<br>Client: '+esc(s.client):'')+'<br>'+fmtDT(s.ts)+'</div><hr>';
+ var h='<div class="receipt"><h2>'+esc(S.store||'Kiosk')+'</h2><div class="c">Invoice #'+pad(s.no,4)+(s.client?'<br>Client: '+esc(s.client):'')+(s.user?'<br>Served by: '+esc(s.user):'')+'<br>'+fmtDT(s.ts)+'</div><hr>';
  s.items.forEach(function(l){h+='<div class="l"><span>'+fmtN(l.qty)+' × '+esc(l.name)+'</span><span>'+money(l.price*l.qty)+'</span></div>'+(l.qty>1?'<div class="l sub"><span>&nbsp;&nbsp;@ '+money(l.price)+'</span><span></span></div>':'')});
  h+='<hr>'+(s.discount&&s.discount.amount>0?'<div class="l"><span>Subtotal</span><span>'+money(s.sub!==undefined?s.sub:s.total+s.discount.amount)+'</span></div><div class="l"><span>Discount ('+esc(discLabel(s.discount))+')</span><span>−'+money(s.discount.amount)+'</span></div>':'')+'<div class="l tot"><span>TOTAL</span><span>'+money(s.total)+'</span></div><div class="l tot"><span>TOTAL (LBP)</span><span>'+(s.totalLbp!==undefined?fmtLL(s.totalLbp):lbp(s.total,s.rate))+'</span></div><div class="l sub"><span>Rate: 1 USD = '+Number(s.rate||S.rate).toLocaleString('en-US')+' LL</span><span></span></div>';
  if(s.cashLbp){h+='<div class="l"><span>Cash received</span><span>'+fmtLL(s.cashLbp)+'</span></div><div class="l"><span>Change</span><span>'+fmtLL(Math.max(0,s.cashLbp-(s.totalLbp!==undefined?s.totalLbp:Math.round(s.total*(s.rate||1)))))+'</span></div>'}else if(s.cash)h+='<div class="l"><span>Cash</span><span>'+money(s.cash)+'</span></div><div class="l"><span>Change</span><span>'+money(Math.max(0,s.cash-s.total))+'</span></div>';
@@ -847,7 +1049,7 @@ function renderReport(){
 }
 function viewSale(id){
  var s=S.sales.filter(function(x){return x.id===id})[0];if(!s)return;
- openModal(receiptHTML(s)+'<div class="row" style="margin-top:1rem">'+(s.void?'':'<button class="btn bad" id="mVoid" style="flex:1">Void</button>')+'<button class="btn sec" id="mClose" style="flex:1">Close</button></div>');
+ openModal(receiptHTML(s)+'<div class="row" style="margin-top:1rem">'+(s.void||role()!=='manager'?'':'<button class="btn bad" id="mVoid" style="flex:1">Void</button>')+'<button class="btn sec" id="mClose" style="flex:1">Close</button></div>');
  $('mClose').onclick=closeModal;
  if($('mVoid'))$('mVoid').onclick=function(){ask('Void invoice #'+pad(s.no,4)+'? It will be left out of reports and the items go back into stock.','Void invoice',function(){
   s.void=true;
@@ -893,6 +1095,7 @@ function renderItems(){
 else h+='<input id="itemQ" type="search" placeholder="🔍 Search items" autocomplete="off" value="'+esc(itemQ)+'" style="width:100%;margin:0.25rem 0 0.25rem">';
 h+='<div id="itemList"></div>';
 h+='</div>';
+ h+=usersCard();
  var mn=0,mp=0;S.items.forEach(function(i){if(i.kind==='sale'&&menuOn(i)){mn++;if(PH[i.id])mp++}});
  h+='<div class="card"><h3>Customer menu (QR code)</h3><div class="note" style="margin:0 0 0.625rem">'+mn+' item'+(mn===1?'':'s')+' show on the menu, '+mp+' with a photo. Choose what shows and add photos when you edit an item.</div><div id="ghStat" style="font-weight:600;margin-bottom:0.625rem"></div><div class="row">'+(ghOn()?'<button class="btn" id="pubMenu">Publish now</button><a class="btn sec" id="openMenu" target="_blank" rel="noopener" href="'+esc(menuUrl())+'" style="text-decoration:none;display:inline-flex;align-items:center">Open menu</a><button class="btn sec" id="ghSet">Settings</button><button class="btn sec" id="pubFile">Save file</button>':'<button class="btn" id="ghSet">Set up automatic publishing</button><button class="btn sec" id="pubMenu">Publish as a file</button>')+'</div></div>';
  h+='<div class="card"><h3>Backup</h3><div class="note" style="margin:0 0 0.625rem">Everything is saved automatically on this device and works with no internet. It is kept only on this device, so make a backup copy regularly and keep it in Notes or email it to yourself.<br><b>App version '+APP_VER+'</b> · <b>Last backup: '+(S.lastBackup?fmtDT(S.lastBackup):'never')+'</b></div><div class="row"><button class="btn sec sm" id="bkExport">Backup data</button><button class="btn sec sm" id="bkImport">Restore backup</button><button class="btn sec sm" id="csvExport">Sales as CSV</button></div></div>';
@@ -908,6 +1111,7 @@ h+='</div>';
  $('addItem').onclick=function(){editItem(null)};
  drawItemList();if($('itemQ'))$('itemQ').oninput=function(){itemQ=this.value;drawItemList()};
  $('bkExport').onclick=function(){showText('Backup data',JSON.stringify(S),'Tap Copy and paste it into Notes, or tap Save file. Use Restore backup to load it again.','kiosk-backup-'+today()+'.txt',function(){S.lastBackup=Date.now();save();setSync('saved');if(curView==='items')renderItems()})};
+ wireUsers();
  $('pubMenu').onclick=ghOn()?function(){ghPublish(true)}:publishMenuDialog;
  if($('pubFile'))$('pubFile').onclick=publishMenuDialog;
  $('ghSet').onclick=ghDialog;ghStatus();
@@ -925,7 +1129,7 @@ function restoreDialog(){
  $('rGo').onclick=function(){
   var txt=$('rtx').value,d;
   try{d=JSON.parse(txt);if(!d.items||!d.sales||!d.cats)throw 0}catch(e){toast('That is not a valid backup');return}
-  ask('Replace ALL current data with this backup?','Replace',function(){S=d;if(!S.rate)S.rate=89500;if(!S.store)S.store='Kiosk';migrate();cart={};cartOrder=[];activeTab=null;fastStash=null;lastSig=menuSig();save();closeModal();refresh();toast('Backup restored')},restoreDialog);
+  ask('Replace ALL current data with this backup?','Replace',function(){S=d;if(!S.rate)S.rate=89500;if(!S.store)S.store='Kiosk';migrate();cart={};cartOrder=[];activeTab=null;fastStash=null;lastSig=menuSig();save();closeModal();afterRestoreLock();refresh();toast('Backup restored')},restoreDialog);
  };
 }
 var eDraft=null;
@@ -1154,9 +1358,10 @@ migrate();
 if(!S.cats.length)S.cats=['Drinks','Cigarettes','Purchases'];
 buildNumpad();
 $('sizeBtn').onclick=function(){setSize((sizeIdx+1)%SIZES.length);toast('Text size: '+SIZES[sizeIdx].n);if(curView==='items')renderItems()};
-$('sync').onclick=function(){if(backupDue())showView('items')};
+$('sync').onclick=function(){if(backupDue()&&can('items'))showView('items')};
 showView('home');
 lastSig=menuSig();
+applyRole();if(S.users.length)showLock();
 phOpen(function(){if(curView==='items')renderItems();if(ghOn()&&gh.pending)setTimeout(function(){ghPublish(false)},2500)});
 initDb();
 
