@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03311e">
+<title>Menu · Saad Coffee Shop</title>
+<style>
+:root{--bg:#03311e;--card:#0b4029;--line:#1d5a3f;--cream:#f5e1ba;--mute:#c9b994;--ink:#fff8ea}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+.top{text-align:center;padding:1.75rem 1rem 0.75rem}
+.top img{width:8.5rem;height:8.5rem;object-fit:contain}
+.top .slogan{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--cream);font-size:1.15rem;margin-top:0.25rem}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:0.5rem;overflow-x:auto;padding:0.75rem 1rem;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:var(--cream);text-decoration:none;border:1px solid var(--cream);border-radius:999px;padding:0.5rem 1rem;font-weight:600;font-size:0.95rem;white-space:nowrap}
+.tabs a.on{background:var(--cream);color:var(--bg)}
+main{max-width:44rem;margin:0 auto;padding:0 1rem 2rem}
+section{scroll-margin-top:4.25rem}
+h2{font-family:Georgia,"Times New Roman",serif;color:var(--cream);font-size:1.5rem;margin:1.75rem 0 0.75rem;padding-bottom:0.4rem;border-bottom:2px solid var(--cream)}
+.item{display:flex;align-items:center;gap:0.875rem;background:var(--card);border:1px solid var(--line);border-radius:0.875rem;padding:0.75rem;margin-bottom:0.625rem}
+.item img{width:4.5rem;height:4.5rem;border-radius:0.625rem;object-fit:cover;flex:none}
+.item .n{flex:1;min-width:0;font-size:1.05rem;font-weight:600}
+.item .n::first-letter{text-transform:uppercase}
+.item .p{color:var(--cream);font-weight:700;font-size:1.1rem;white-space:nowrap}
+.msg{text-align:center;color:var(--mute);padding:2rem 1rem}
+footer{text-align:center;color:var(--mute);font-size:0.8rem;padding:0 1rem 1.5rem}
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png" alt="Saad Coffee Shop" onerror="this.style.display='none'"><div class="slogan">A stop you never skip</div></div>
+<nav class="tabs" id="tabs" hidden></nav>
+<main id="menu"><div class="msg">Loading the menu…</div></main>
+<footer id="foot"></footer>
+<script>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function money(n){return '$'+(Math.round((+n||0)*100)/100).toFixed(2)}
+function show(m){
+ /* One section per category, in the app's order. Categories with nothing on the menu are left out. */
+ var cats=(m.cats||[]).filter(function(c){return c&&c.items&&c.items.length});
+ if(!cats.length){document.getElementById('menu').innerHTML='<div class="msg">The menu is empty right now.</div>';return}
+ var tabs='',body='';
+ cats.forEach(function(c,i){
+  var id='cat'+i;
+  tabs+='<a href="#'+id+'" data-t="'+id+'">'+esc(c.name)+'</a>';
+  body+='<section id="'+id+'"><h2>'+esc(c.name)+'</h2>'+c.items.map(function(it){
+   return '<div class="item">'+(it.img&&/^data:image\//.test(it.img)?'<img src="'+it.img+'" alt="" loading="lazy">':'')+'<div class="n">'+esc(it.n)+'</div><div class="p">'+money(it.p)+'</div></div>';
+  }).join('')+'</section>';
+ });
+ var nav=document.getElementById('tabs');
+ nav.innerHTML=tabs;nav.hidden=cats.length<2;
+ document.getElementById('menu').innerHTML=body;
+ if(m.updated)document.getElementById('foot').textContent='Menu updated '+m.updated;
+ /* highlight the category being viewed */
+ var links=nav.querySelectorAll('a');
+ function mark(){
+  var cur=null;document.querySelectorAll('main section').forEach(function(s){if(s.getBoundingClientRect().top<120)cur=s.id});
+  if(!cur&&links.length)cur=links[0].dataset.t;
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4&&mark.pick)cur=mark.pick;
+  links.forEach(function(a){var on=a.dataset.t===cur;a.classList.toggle('on',on);if(on&&a.scrollIntoView&&mark.last!==cur){mark.last=cur;nav.scrollTo({left:a.offsetLeft-16,behavior:'smooth'})}});
+ }
+ links.forEach(function(a){a.addEventListener('click',function(){mark.pick=a.dataset.t;setTimeout(mark,50)})});
+ window.addEventListener('scroll',function(){if(window.innerHeight+window.scrollY<document.documentElement.scrollHeight-4)mark.pick=null;mark()},{passive:true});mark();
+}
+fetch('menu.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(show).catch(function(){
+ document.getElementById('menu').innerHTML='<div class="msg">The menu could not be loaded. Please try again in a minute.</div>';
+});
+</script>
+</body>
+</html>
