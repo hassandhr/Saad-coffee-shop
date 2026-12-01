@@ -12,6 +12,7 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom,0px)}
 .top{text-align:center;padding:1.75rem 1rem 0.75rem}
 .top img{width:8.5rem;height:8.5rem;object-fit:contain}
+.top img.cut{clip-path:circle(44.8% at 49.9% 50.7%)}
 .top .slogan{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:var(--cream);font-size:1.15rem;margin-top:0.25rem}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:0.5rem;overflow-x:auto;padding:0.75rem 1rem;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -30,7 +31,7 @@ footer{text-align:center;color:var(--mute);font-size:0.8rem;padding:0 1rem 1.5re
 </style>
 </head>
 <body>
-<div class="top"><img id="logo" src="logo.png" alt="Saad Coffee Shop" data-alt="logo.png.jpeg|Logo.PNG.jpeg|logo.jpg|logo.jpeg|Logo.png" onerror="var a=this.dataset.alt.split('|');if(a[0]){this.src=a.shift();this.dataset.alt=a.join('|')}else this.style.display='none'"><div class="slogan">A stop you never skip</div></div>
+<div class="top"><img id="logo" src="logo.png" alt="Saad Coffee Shop" data-alt="logo.png.jpeg|Logo.PNG.jpeg|logo.jpg|logo.jpeg|Logo.png" onload="if(!/\/logo\.png(\?|$)/.test(this.src))this.classList.add('cut')" onerror="var a=this.dataset.alt.split('|');if(a[0]){this.src=a.shift();this.dataset.alt=a.join('|')}else this.style.display='none'"><div class="slogan">A stop you never skip</div></div>
 <nav class="tabs" id="tabs" hidden></nav>
 <main id="menu"><div class="msg">Loading the menu…</div></main>
 <footer id="foot"></footer>
